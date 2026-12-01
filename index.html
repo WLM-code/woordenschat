@@ -44,6 +44,14 @@ p{margin:0 0 10px}
 .hero .steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
 .hero .steps span{border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;background:var(--paper)}
 .grp{margin:22px 0 10px}
+.pkh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 8px}
+.pk{display:flex;align-items:center;gap:12px;width:100%;font:inherit;color:var(--ink);text-align:left;background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;margin-bottom:6px;min-height:50px;cursor:pointer}
+.pk[hidden]{display:none}
+.pk .chk{flex:none;width:24px;height:24px;border:1.5px solid var(--ink);border-radius:7px;background:#fff;position:relative}
+.pk.on{background:var(--teal-s)}
+.pk.on .chk{background:var(--teal)}
+.pk.on .chk::after{content:'';position:absolute;left:7px;top:2px;width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.pk-w{flex:1;font-family:var(--display);font-weight:600;font-size:19px}
 .dl{background:var(--coral-s);border:1.5px solid var(--ink);border-radius:18px;padding:14px 16px;margin:16px 0 0}
 .dl b{font-family:var(--display);font-size:20px;display:block;margin-bottom:2px}
 .dl p{margin:0 0 6px;font-size:15px}
@@ -143,39 +151,167 @@ mark{background:var(--coral);color:var(--ink);border-radius:4px;padding:0 2px}
    w = woord, m = betekenis, s = voorbeeldzin (met het woord erin), syn = andere woorden
    ====================================================================== */
 const WEEKS = [
+ { id:'w49', label:'Week 49 · gevoelens', words:[
+  {w:"ademloos", g:"o", m:"Stil van spanning of bewondering, alsof je de lucht inhoudt.", s:"Ademloos keek ze toe hoe de turnster zonder te wiebelen over de balk liep.", syn:["vol spanning"]},
+  {w:"afhankelijk", g:"z", m:"Je hebt anderen nodig; je kunt het niet alleen.", s:"Een baby is volledig afhankelijk van zijn ouders, want hij kan nog niets zelf.", syn:["aangewezen"]},
+  {w:"afgewezen", g:"s", m:"Door anderen niet gewild; je mocht er niet bij horen.", s:"Hij voelde zich afgewezen toen niemand bij zijn tafel wilde komen zitten.", syn:["buitengesloten"]},
+  {w:"angstig", g:"a", m:"Bang en onrustig, omdat je denkt dat er iets ergs gebeurt.", s:"Het kind werd angstig toen het licht uitging en hij een krakend geluid hoorde.", syn:["bang", "beangstigd"]},
+  {w:"bedroefd", g:"d", m:"Verdrietig, vooral omdat er iets droevigs is gebeurd.", s:"Ze was bedroefd toen ze hoorde dat haar oude buurman was overleden.", syn:["droevig", "treurig"]},
+  {w:"bedreigd", g:"a", m:"Je voelt dat iemand of iets je kwaad kan doen.", s:"De kat voelde zich bedreigd toen de grote hond hard blaffend op haar af rende.", syn:["in gevaar"]},
+  {w:"bedrukt", g:"d", m:"Stil en neerslachtig, alsof er iets op je drukt.", s:"Na het slechte rapport zat hij de hele avond bedrukt aan tafel.", syn:["neerslachtig", "terneergeslagen"]},
+  {w:"benauwd", g:"a", m:"Bang of beklemd, met het gevoel dat je te weinig lucht of ruimte hebt.", s:"In de overvolle lift voelde ze zich benauwd en wilde ze snel naar buiten.", syn:["beklemd"]},
+  {w:"behaaglijk", g:"r", m:"Gezellig en prettig warm; je voelt je er lekker.", s:"Bij de kachel was het behaaglijk, met een deken en een kop thee.", syn:["knus", "gezellig"]},
+  {w:"beverig", g:"a", m:"Met trillende handen of stem, bijvoorbeeld van angst, kou of zwakte.", s:"Haar stem klonk beverig toen ze voor de hele klas moest spreken.", syn:["trillerig"]},
+  {w:"bevreesd", g:"a", m:"Bang dat er iets ergs zal gebeuren.", s:"Hij was bevreesd dat hij de trein zou missen en liep steeds sneller.", syn:["bang", "ongerust"]},
+  {w:"bevredigd", g:"t", m:"Dat fijne gevoel omdat je kreeg wat je nodig had.", s:"Na de grote maaltijd leunde hij bevredigd achterover: nu had hij echt genoeg gehad.", syn:["verzadigd"]},
+  {w:"bezield", g:"k", m:"Vol passie; met hart en ziel bij iets.", s:"Ze speelde zo bezield op haar viool dat niemand in de zaal nog durfde te kuchen.", syn:["gepassioneerd"]},
+  {w:"blij", g:"v", m:"Vrolijk en gelukkig omdat er iets goeds is gebeurd.", s:"Ik was zo blij met mijn nieuwe fiets dat ik meteen een rondje ging rijden.", syn:["vrolijk", "gelukkig"]},
+  {w:"boos", g:"b", m:"Je ergert je heel erg aan iets; je wilt dat het ophoudt.", s:"Ze werd boos toen haar broer zonder te vragen haar fiets had meegenomen.", syn:["nijdig"]},
+  {w:"bruisend", g:"v", m:"Vol leven, energie en plezier.", s:"Het feest was bruisend: er werd gedanst, gelachen en iedereen praatte door elkaar.", syn:["vol leven"]},
+  {w:"chagrijnig", g:"b", m:"Slecht gehumeurd en snel gemelijk, zonder duidelijke reden.", s:"Zo vroeg uit bed was hij chagrijnig en gaf hij op alles een korzelig antwoord.", syn:["humeurig", "nors"]},
+  {w:"comfortabel", g:"r", m:"Prettig zitten, liggen of voelen; het geeft je geen last.", s:"Deze stoel zit zo comfortabel dat ik er uren in kan lezen.", syn:["gerieflijk", "gemakkelijk"]},
+  {w:"competent", g:"k", m:"Goed in je werk; je weet wat je doet en kunt het ook.", s:"De nieuwe dokter is erg competent: hij stelde meteen de goede diagnose.", syn:["bekwaam", "deskundig"]},
+  {w:"dankbaar", g:"t", m:"Blij met wat je kreeg, en dat ook voelen of laten zien.", s:"Ik ben je dankbaar dat je me hebt geholpen met verhuizen.", syn:["blij met iets"]},
+  {w:"dolblij", g:"v", m:"Zo intens blij dat je er buiten jezelf van raakt.", s:"Hij was dolblij toen hij hoorde dat hij was geslaagd en sprong door de kamer.", syn:["dolgelukkig"]},
+  {w:"doodsbang", g:"a", m:"Zo bang dat je lichaam verstijft.", s:"Ze was doodsbang voor spinnen en gilde toen er een over haar arm liep.", syn:[]},
+  {w:"eenzaam", g:"d", m:"Alleen en verlaten, met het gevoel dat niemand je ziet.", s:"Op het nieuwe werk voelde hij zich eenzaam: niemand praatte met hem tijdens de pauze.", syn:["verlaten", "alleen"]},
+  {w:"energiek", g:"k", m:"Vol kracht en zin om dingen te doen.", s:"Na een goede nachtrust was ze energiek en begon ze meteen aan het schoonmaken van het huis.", syn:["dynamisch", "actief"]},
+  {w:"enthousiast", g:"v", m:"Vol belangstelling en plezier; je wilt graag beginnen.", s:"De kinderen waren enthousiast over de uitstap en konden bijna niet wachten.", syn:["geestdriftig"]},
+  {w:"erkentelijk", g:"t", m:"Je waardeert wat iemand deed, en laat dat merken.", s:"Hij was erkentelijk voor de hulp en stuurde een mooie bos bloemen.", syn:["dankbaar"]},
+  {w:"extatisch", g:"v", m:"In een stralende vervoering; buiten jezelf van vreugde.", s:"De menigte was extatisch toen het doelpunt viel en iedereen sprong juichend op.", syn:["in vervoering"]},
+  {w:"futloos", g:"m", m:"Zonder energie of zin; slap en loom.", s:"Na de griep voelde hij zich futloos en lag hij de hele dag op de bank.", syn:["lusteloos", "slap"]},
+  {w:"geaccepteerd", g:"c", m:"Zoals je bent welkom zijn; erbij mogen horen.", s:"Op de nieuwe school voelde ze zich snel geaccepteerd: iedereen nam haar zoals ze was.", syn:["aanvaard"]},
+  {w:"geamuseerd", g:"v", m:"Vermaakt; je vindt iets grappig of leuk.", s:"Ze keek geamuseerd toe hoe de hond achter zijn eigen staart aan rende.", syn:["vermaakt"]},
+  {w:"geagiteerd", g:"b", m:"Heel onrustig en opgefokt, meestal door ergernis of stress.", s:"Hij was geagiteerd en liep schreeuwend heen en weer in de gang.", syn:["opgefokt", "opgewonden"]},
+  {w:"gebruikt", g:"s", m:"Je voelt dat iemand je alleen maar nodig had voor eigen voordeel.", s:"Ze voelde zich gebruikt toen haar vriend alleen belde als hij geld nodig had.", syn:["uitgebuit"]},
+  {w:"gefrustreerd", g:"b", m:"Je ergert je en raakt teleurgesteld omdat het je maar niet lukt.", s:"Hij werd gefrustreerd toen het programma voor de derde keer vastliep.", syn:["teleurgesteld"]},
+  {w:"geïntegreerd", g:"c", m:"Helemaal opgenomen in een groep of omgeving.", s:"Na vijf jaar was hij goed geïntegreerd in de buurt en kende hij iedereen.", syn:["opgenomen", "ingeburgerd"]},
+  {w:"geïrriteerd", g:"b", m:"Een beetje boos of geërgerd door iets wat blijft zeuren.", s:"Ze keek geïrriteerd op toen haar buurman voor de derde keer met de boormachine begon.", syn:["geërgerd"]},
+  {w:"gejaagd", g:"a", m:"Haastig en onrustig, alsof je achternagezeten wordt.", s:"Gejaagd pakte hij zijn tas en rende de deur uit, bang dat hij te laat kwam.", syn:["gehaast", "opgejaagd"]},
+  {w:"geliefd", g:"c", m:"Waar veel mensen van houden.", s:"Ze was zo geliefd bij haar leerlingen dat ze bij haar afscheid bloemen kreeg.", syn:["bemind", "populair"]},
+  {w:"gekwetst", g:"s", m:"Verdriet of pijn gedaan door woorden of gedrag van iemand anders.", s:"Hij voelde zich gekwetst door haar opmerking over zijn werk en zei niets meer.", syn:["gekrenkt"]},
+  {w:"gelukzalig", g:"v", m:"Heel gelukkig, bijna alsof je in de hemel bent.", s:"Gelukzalig lag ze in het zand, met de zon op haar gezicht.", syn:["in de zevende hemel"]},
+  {w:"geprikkeld", g:"b", m:"Snel kribbig, alsof iets steeds aan je zeurt.", s:"Na een slapeloze nacht was ze geprikkeld en gaf ze iedereen een snauw.", syn:["kribbig", "nijdig"]},
+  {w:"geraakt", g:"g", m:"Emotioneel aangeraakt door iets; het raakt je hart.", s:"Ze was diep geraakt door de kaart die haar klas voor haar had gemaakt.", syn:["bewogen"]},
+  {w:"geschokt", g:"o", m:"Diep van streek door iets ergs of onverwachts.", s:"De hele stad was geschokt door het nieuws over de grote brand.", syn:["ontdaan", "van streek"]},
+  {w:"geschrokken", g:"o", m:"Een plotselinge schrik gehad.", s:"Ik was geschrokken van de harde knal en liet mijn kopje vallen.", syn:["opgeschrikt"]},
+  {w:"gespannen", g:"a", m:"Onder druk, alsof je wacht op iets wat nog moet komen.", s:"Gespannen wachtte ze op de uitslag van het examen.", syn:["strak", "vol spanning"]},
+  {w:"gevoelig", g:"g", m:"Reageert sterk op wat mensen zeggen of doen; snel van slag.", s:"Hij is erg gevoelig voor kritiek en piekert er dagenlang over.", syn:["kwetsbaar", "teergevoelig"]},
+  {w:"glorieus", g:"v", m:"Schitterend en zegevierend; vol eer.", s:"De overwinning was glorieus: na jaren trainen won ze eindelijk goud.", syn:["schitterend", "zegevierend"]},
+  {w:"hoopvol", g:"k", m:"Vol verwachting dat het goed komt.", s:"De dokter klonk hoopvol: de behandeling leek goed aan te slaan.", syn:["optimistisch"]},
+  {w:"jaloers", g:"s", m:"Je wilt iets ook hebben wat een ander heeft, of je bent bang iemand kwijt te raken.", s:"Ze werd jaloers toen haar vriendin voor haar verjaardag een nieuwe fiets kreeg.", syn:["afgunstig"]},
+  {w:"jong", g:"k", m:"Nog niet lang geleden geboren, of nog fris en vol leven.", s:"Ik voel me nog jong: ik ben pas twintig en heb alles nog voor me.", syn:["jeugdig"]},
+  {w:"jolig", g:"v", m:"Vrolijk en speels, in voor een grap.", s:"Op het schoolreisje waren alle kinderen jolig en zongen ze de hele busrit.", syn:["vrolijk", "lollig"]},
+  {w:"kalm", g:"r", m:"Rustig en beheerst, ook als er iets gebeurt.", s:"Hij bleef kalm toen de brandmelder afging en bracht iedereen zonder haast naar buiten.", syn:["beheerst", "bedaard"]},
+  {w:"levendig", g:"k", m:"Vol leven, beweging en kleur.", s:"De markt is levendig: overal roepen kooplieden en lopen mensen druk heen en weer.", syn:["druk", "springlevend"]},
+  {w:"koel", g:"w", m:"Een beetje koud; ook: afstandelijk, zonder warmte.", s:"Zijn begroeting was koel: hij gaf haar een korte hand en keek langs haar heen.", syn:["afstandelijk", "frisjes"]},
+  {w:"koud", g:"w", m:"Zonder warmte, ook in gevoel; hard en onaangedaan.", s:"Haar blik bleef koud, alsof ze hem helemaal niet kende.", syn:["kil", "gevoelloos"]},
+  {w:"kwaad", g:"b", m:"Geërgerd en verontwaardigd door iets wat je niet eerlijk vindt.", s:"Hij was kwaad dat zijn broer zijn laptop zonder te vragen had meegenomen.", syn:["nijdig", "verontwaardigd"]},
+  {w:"machteloos", g:"m", m:"Je kunt er niets aan doen, hoe graag je ook wilt.", s:"Machteloos zag ze hoe het water steeds hoger kwam, zonder dat ze het kon tegenhouden.", syn:["hulpeloos", "onmachtig"]},
+  {w:"melancholiek", g:"d", m:"Peinzend en een beetje verdrietig, vaak met heimwee.", s:"Op regenachtige zondagen werd hij melancholiek en keek hij naar oude foto's.", syn:["peinzend"]},
+  {w:"miserabel", g:"d", m:"Heel ellendig, zowel in gevoel als in omstandigheden.", s:"Ze voelde zich miserabel met koorts, koude rillingen en een zere keel.", syn:["ellendig", "beroerd"]},
+  {w:"moe", g:"m", m:"Je hebt rust nodig, je energie is op.", s:"Na de lange wandeling was ik zo moe dat ik meteen in slaap viel.", syn:["vermoeid"]},
+  {w:"moedeloos", g:"m", m:"Geen moed meer; je geeft de hoop op.", s:"Na de vijfde afwijzing werd ze moedeloos en wilde ze niet meer solliciteren.", syn:["ontmoedigd"]},
+  {w:"nieuwsgierig", g:"k", m:"Willen weten of zien wat er is of gebeurt.", s:"De kat was nieuwsgierig naar de doos en stak meteen haar kop erin.", syn:["benieuwd", "leergierig"]},
+  {w:"nerveus", g:"a", m:"Onrustig omdat je iets spannends gaat doen.", s:"Voor het optreden was ze zo nerveus dat haar handen trilden.", syn:["zenuwachtig"]},
+  {w:"nutteloos", g:"m", m:"Zonder nut; je hebt het gevoel dat je niets bijdraagt.", s:"Hij voelde zich nutteloos omdat hij niets kon doen om te helpen.", syn:["overbodig", "zinloos"]},
+  {w:"onbehaaglijk", g:"o", m:"Onprettig; je voelt je niet op je gemak.", s:"In het donkere, stille huis voelde ze zich onbehaaglijk en wilde ze snel weg.", syn:["onprettig"]},
+  {w:"onbezorgd", g:"r", m:"Zonder zorgen of angst.", s:"Op vakantie lag hij onbezorgd in de hangmat, zonder aan zijn werk te denken.", syn:["zorgeloos", "luchtig"]},
+  {w:"ongeduldig", g:"b", m:"Niet kunnen of willen wachten.", s:"Ongeduldig tikte hij met zijn voet op de grond terwijl de rij maar niet opschoot.", syn:["haastig"]},
+  {w:"opgelucht", g:"t", m:"Blij dat een zorg is verdwenen.", s:"Ze was opgelucht toen de dokter zei dat de uitslag goed was.", syn:["gerustgesteld"]},
+  {w:"ongelukkig", g:"d", m:"Niet blij; je voelt je slecht in je leven of situatie.", s:"Op zijn werk was hij ongelukkig: elke ochtend zag hij ertegen op.", syn:["in de put"]},
+  {w:"ongemakkelijk", g:"o", m:"Je voelt je niet op je gemak.", s:"Het werd ongemakkelijk aan tafel nadat hij zijn vraag stelde, want niemand durfde te antwoorden.", syn:["opgelaten", "onprettig"]},
+  {w:"onrustig", g:"o", m:"Met veel beweging en gedachten; moeilijk tot rust komen.", s:"De baby sliep onrustig en werd elk uur huilend wakker.", syn:["ongedurig"]},
+  {w:"ontspannen", g:"r", m:"Zonder spanning; je lichaam en geest zijn los.", s:"Op de bank met een boek voelde ze zich helemaal ontspannen.", syn:["relaxed", "losjes"]},
+  {w:"onthutst", g:"o", m:"Van je stuk gebracht door iets onverwachts.", s:"Onthutst keek hij naar de lege plek waar zijn fiets had gestaan.", syn:["ontsteld", "verslagen"]},
+  {w:"ontroerd", g:"g", m:"Met tranen in je ogen door iets moois of verdrietigs.", s:"Ze was ontroerd toen haar vrienden haar op haar verjaardag verrasten met een liedje.", syn:["aangedaan"]},
+  {w:"ontevreden", g:"b", m:"Het is niet wat je had gehoopt; je vindt het niet goed genoeg.", s:"De klant was ontevreden over de reparatie en vroeg zijn geld terug.", syn:["teleurgesteld", "misnoegd"]},
+  {w:"ontzet", g:"o", m:"Zo erg van schrik of afschuw dat je niets kunt zeggen.", s:"Ontzet staarde ze naar de ravage in haar keuken.", syn:["verstijfd"]},
+  {w:"onzeker", g:"a", m:"Je weet niet zeker of je het goed doet of goed bent.", s:"Op de eerste dag in de nieuwe klas voelde ze zich onzeker en durfde ze niets te vragen.", syn:["twijfelend", "weifelend"]},
+  {w:"opgetogen", g:"v", m:"Vol vreugde en geestdrift om iets goeds.", s:"De kinderen waren opgetogen over de sneeuw en renden meteen naar buiten.", syn:["verheugd"]},
+  {w:"opgewerkt", g:"a", m:"Heel opgewonden en onrustig, bijna kwaad.", s:"Hij was opgewerkt na de ruzie en kon de hele avond niet tot bedaren komen.", syn:["opgefokt", "opgewonden"]},
+  {w:"overstuur", g:"o", m:"Van streek en uit je evenwicht, vaak huilend.", s:"Ze was overstuur nadat ze haar telefoon had verloren en barstte in tranen uit.", syn:["ontdaan", "in tranen"]},
+  {w:"overweldigd", g:"o", m:"Zo veel indrukken of gevoelens dat je ze niet aankunt.", s:"Op zijn verjaardag was hij overweldigd door zoveel cadeaus en felicitaties.", syn:["overspoeld"]},
+  {w:"paniekerig", g:"a", m:"Jachtig en bang, klaar om in paniek te raken.", s:"Paniekerig zocht ze overal naar haar sleutels, vlak voor het vertrek van de trein.", syn:["radeloos"]},
+  {w:"perplex", g:"o", m:"Zo verbaasd dat je niet weet wat je moet zeggen.", s:"Hij stond perplex toen ze zonder reden zijn kamer binnenstormde.", syn:["paf", "verstomd"]},
+  {w:"plezierig", g:"v", m:"Prettig en leuk.", s:"De avond was plezierig, met lekker eten en veel gelach.", syn:["prettig", "aangenaam"]},
+  {w:"rustig", g:"r", m:"Kalm, zonder drukte of lawaai.", s:"Het strand was 's ochtends rustig: alleen een paar vogels en een hardloper.", syn:["bedaard"]},
+  {w:"schaamtevol", g:"d", m:"Je zou het liefst door de grond zakken van gêne.", s:"Het was een schaamtevol moment toen zijn broek midden in de winkel afzakte.", syn:["gênant", "beschamend"]},
+  {w:"slaperig", g:"m", m:"Met ogen die dichtvallen; je wilt naar bed.", s:"Na het eten werd ze slaperig en viel ze op de bank in een dutje.", syn:["suf", "doezelig"]},
+  {w:"smartelijk", g:"d", m:"Met veel verdriet en pijn.", s:"Het afscheid was smartelijk: ze bleven elkaar urenlang vasthouden.", syn:["pijnlijk", "hartverscheurend"]},
+  {w:"somber", g:"d", m:"Donker gestemd; zonder hoop of vrolijkheid.", s:"Het was zo somber weer dat de hele dag de lampen aan moesten.", syn:["grauw", "neerslachtig"]},
+  {w:"sprankelend", g:"v", m:"Vol leven en vrolijke energie; je ziet het bijna stralen.", s:"Haar ogen waren sprankelend van plezier toen ze het cadeau opende.", syn:["stralend", "schitterend"]},
+  {w:"sterk", g:"k", m:"Met veel kracht, lichamelijk of in je hoofd.", s:"Hij is sterk genoeg om de zware kast alleen te tillen.", syn:["krachtig", "robuust"]},
+  {w:"stil", g:"r", m:"Zonder geluid of beweging.", s:"Het was zo stil in de bibliotheek dat je een pen kon horen vallen.", syn:["zwijgend", "geluidloos"]},
+  {w:"teder", g:"r", m:"Liefdevol en voorzichtig, alsof het breekbaar is.", s:"Ze streelde het kuikentje teder over zijn kopje, bang om hem pijn te doen.", syn:["liefdevol"]},
+  {w:"tevreden", g:"t", m:"Genoeg hebben; blij met hoe het is.", s:"Hij was tevreden met zijn nieuwe baan en zocht niets anders meer.", syn:["content"]},
+  {w:"treurig", g:"d", m:"Droevig, soms ook een beetje zielig.", s:"Het was treurig om de lege speeltuin te zien, zonder kinderen en met gesloten hekken.", syn:["droevig", "zielig"]},
+  {w:"triest", g:"d", m:"Droevig en deprimerend.", s:"Het was een triest gezicht: de oude man zat de hele dag alleen op het bankje.", syn:["droevig", "naargeestig"]},
+  {w:"trots", g:"k", m:"Een goed gevoel over wat jij of iemand anders heeft bereikt.", s:"Mijn ouders waren trots toen ik mijn diploma kreeg.", syn:["fier"]},
+  {w:"uitgelaten", g:"v", m:"Heel vrolijk en los, soms wat luidruchtig.", s:"De kinderen waren uitgelaten op de laatste schooldag en gooiden hun tassen in de lucht.", syn:["uitbundig"]},
+  {w:"uitgeput", g:"m", m:"Zo moe dat je niet meer kunt.", s:"Na de marathon was hij uitgeput en kon hij geen stap meer zetten.", syn:["doodmoe", "kapot"]},
+  {w:"veilig", g:"r", m:"Zonder gevaar; je weet dat je beschermd bent.", s:"In de armen van zijn moeder voelde het kind zich veilig en hield het op met huilen.", syn:["beschermd", "geborgen"]},
+  {w:"verbaasd", g:"o", m:"Een beetje verrast; je had het niet verwacht.", s:"Ze keek verbaasd op toen ze haar eigen naam op de uitnodiging zag staan.", syn:["verrast"]},
+  {w:"verbonden", g:"c", m:"Een band voelen met iemand of iets.", s:"Na jaren in hetzelfde team voelde hij zich nauw verbonden met zijn collega's.", syn:["betrokken"]},
+  {w:"verbijsterd", g:"o", m:"Sprakeloos en in de war door iets onbegrijpelijks.", s:"Verbijsterd luisterde hij naar het verhaal: zoiets had hij nooit durven denken.", syn:["stomverbaasd"]},
+  {w:"verbluft", g:"o", m:"Zo verrast dat je even niets weet te zeggen.", s:"Ze was verbluft over het enorme bedrag dat op de rekening stond.", syn:["paf"]},
+  {w:"verdrietig", g:"d", m:"Gevoel van pijn of leegte door iets naars.", s:"Ik was verdrietig toen mijn vriendin naar een andere stad verhuisde.", syn:["droevig"]},
+  {w:"verlegen", g:"a", m:"Een beetje bang om je te laten zien of iemand aan te spreken.", s:"Hij is zo verlegen dat hij nooit zelf een vraag stelt in de klas.", syn:["bedeesd", "timide"]},
+  {w:"vernederd", g:"s", m:"Beschaamd gemaakt; je eigenwaarde is geraakt door anderen.", s:"Ze voelde zich vernederd toen haar baas haar fout voor het hele team uitlachte.", syn:["beschaamd"]},
+  {w:"verraden", g:"s", m:"Door iemand bedrogen die je vertrouwde.", s:"Hij voelde zich verraden toen zijn beste vriend zijn geheim aan iedereen vertelde.", syn:["bedrogen", "in de steek gelaten"]},
+  {w:"verrukt", g:"v", m:"Heel gelukkig en bewonderend.", s:"Ze was verrukt van de verrassing en omhelsde iedereen.", syn:["bekoord"]},
+  {w:"verveeld", g:"m", m:"Niets te doen of niets interessants; je wilt iets anders.", s:"De kinderen keken verveeld uit het raam tijdens de lange autorit.", syn:["gelangweild"]},
+  {w:"vervuld", g:"t", m:"Doordrongen van een gevoel, of: wat je hoopte is uitgekomen.", s:"Ze was vervuld van blijdschap toen ze haar kind voor het eerst in haar armen hield.", syn:["doordrongen"]},
+  {w:"verward", g:"o", m:"De draad kwijt; je begrijpt het niet of kunt niet helder denken.", s:"Na de lange ziekte was hij verward en wist hij niet meer welke dag het was.", syn:["in de war", "warrig"]},
+  {w:"verwonderd", g:"o", m:"Je bent verrast en vol belangstelling voor iets bijzonders.", s:"Verwonderd keken de kinderen naar de regenboog die over het hele dal stond.", syn:["verrast"]},
+  {w:"vertrouwd", g:"c", m:"Bekend en gerust; je weet wat je kunt verwachten.", s:"In het oude huis voelde alles vertrouwd: de geur, de tikkende klok, de krakende trap.", syn:["bekend"]},
+  {w:"voldaan", g:"t", m:"Een fijn gevoel na een gelukte klus of een goede maaltijd.", s:"Voldaan keek hij naar de kast die hij zelf had gemaakt.", syn:["content"]},
+  {w:"vredig", g:"r", m:"Rustig en harmonieus, zonder ruzie of lawaai.", s:"Het dorp lag er vredig bij, met rook uit de schoorstenen en spelende kinderen.", syn:["harmonieus"]},
+  {w:"vurig", g:"k", m:"Vol hartstocht en vuur; heftig gevoeld.", s:"Ze pleitte vurig voor een nieuwe speeltuin en liet zich door niets tegenhouden.", syn:["gepassioneerd", "hartstochtelijk"]},
+  {w:"waardevol", g:"k", m:"Van grote waarde; belangrijk voor je.", s:"Die oude foto's zijn waardevol voor mij, want ik heb geen andere herinneringen aan mijn opa.", syn:["kostbaar", "dierbaar"]},
+  {w:"wanhopig", g:"d", m:"Zonder hoop; je weet niet meer wat je moet doen.", s:"Wanhopig zocht ze naar een oplossing, maar niets bleek te werken.", syn:["radeloos", "hopeloos"]},
+  {w:"weemoedig", g:"d", m:"Met heimwee naar vroeger, een beetje droevig.", s:"Bij het zien van het oude schoolplein werd hij weemoedig.", syn:["nostalgisch"]},
+  {w:"woedend", g:"b", m:"Razend, zo erg dat je er bijna van trilt.", s:"Hij was woedend toen hij zag dat iemand zijn auto had bekrast en er gewoon vandoor was gegaan.", syn:["razend", "laaiend"]},
+  {w:"zacht", g:"r", m:"Niet hard of ruw; prettig om aan te raken of te horen.", s:"Het kussen was zo zacht dat ze er meteen in wegzakte.", syn:["week", "mild"]},
+  {w:"zachtmoedig", g:"r", m:"Vriendelijk en geduldig; wil niemand pijn doen.", s:"Onze leraar is zo zachtmoedig dat hij zelfs bij ruzie zijn stem nooit verheft.", syn:["mild", "vriendelijk"]},
+  {w:"zalig", g:"v", m:"Heerlijk, bijna te mooi om waar te zijn.", s:"Wat een zalig gevoel om na een lange dag in een warm bad te stappen.", syn:["heerlijk", "verrukkelijk"]},
+  {w:"zelfvoldaan", g:"k", m:"Trots op jezelf, op een manier die anderen irriteert.", s:"Hij keek zelfvoldaan de zaal in na zijn speech, alsof hij de enige was die iets kon.", syn:["verwaand"]},
+  {w:"zelfverzekerd", g:"k", m:"Vertrouwen in jezelf; je weet dat je het kunt.", s:"Ze liep zelfverzekerd het podium op, zonder aarzelen.", syn:["overtuigd"]},
+  {w:"zenuwachtig", g:"a", m:"Niet rustig, door spanning of angst voor wat komt.", s:"Hij was zo zenuwachtig voor zijn rijexamen dat hij 's nachts nauwelijks sliep.", syn:["nerveus"]}
+ ]},
  { id:'w46', label:'Week 46', deadline:'2026-11-19', words:[
   {w:'authentiek', m:'Echt en oorspronkelijk; geen kopie of namaak.', s:'Dit is een authentiek Perzisch tapijt, geen kopie uit een fabriek.', syn:['echt','oorspronkelijk']},
   {w:'beminnelijk', m:'Vriendelijk en aardig, zodat iedereen je graag mag.', s:'Onze nieuwe buurvrouw is zo beminnelijk dat iedereen binnen een dag dol op haar was.', syn:['innemend','vriendelijk']},
-  {w:'dartel', m:'Speels en springerig, vol vrolijke energie, zoals een jong dier.', s:'De lammetjes huppelden dartel door de wei, zomaar, van pure levenslust.', syn:['speels','uitgelaten']},
+  {w:'dartel', g:'v', m:'Speels en springerig, vol vrolijke energie, zoals een jong dier.', s:'De lammetjes huppelden dartel door de wei, zomaar, van pure levenslust.', syn:['speels','uitgelaten']},
   {w:'degelijk', m:'Stevig, goed gemaakt en betrouwbaar; gaat lang mee.', s:'Koop liever een degelijk bed dat tien jaar meegaat dan een goedkoop bed dat na een maand kraakt.', syn:['solide','stevig']},
   {w:'elegant', m:'Sierlijk en stijlvol; met smaak en souplesse.', s:'Ze bewoog zo elegant over de dansvloer dat iedereen naar haar bleef kijken.', syn:['sierlijk','chic']},
-  {w:'expressief', m:'Je gevoelens duidelijk laten zien, met je gezicht, stem en gebaren.', s:'Ze is zo expressief dat je aan haar gezicht en handen meteen ziet wat ze voelt.', syn:['levendig','veelzeggend']},
-  {w:'fier', m:'Trots, met opgeheven hoofd.', s:'Ze stond fier op het podium, trots op alles wat ze had bereikt.', syn:['trots']},
+  {w:'expressief', g:'g', m:'Je gevoelens duidelijk laten zien, met je gezicht, stem en gebaren.', s:'Ze is zo expressief dat je aan haar gezicht en handen meteen ziet wat ze voelt.', syn:['levendig','veelzeggend']},
+  {w:'fier', g:'k', m:'Trots, met opgeheven hoofd.', s:'Ze stond fier op het podium, trots op alles wat ze had bereikt.', syn:['trots']},
   {w:'flets', m:'Zonder kleur of kracht; bleek en saai.', s:'Na jaren in de zon waren de gordijnen flets geworden: de felle kleuren waren bijna weg.', syn:['bleek','kleurloos']},
   {w:'gulzig', m:'Veel te veel willen, vooral eten; nooit genoeg krijgen.', s:'Hij at zo gulzig dat zijn bord leeg was voordat de anderen waren begonnen.', syn:['hebberig','vraatzuchtig']},
-  {w:'imponerend', m:'Maakt grote indruk; indrukwekkend.', s:'Het gebouw is imponerend: iedereen die binnenkomt blijft stilstaan van bewondering.', syn:['indrukwekkend','overweldigend']},
+  {w:'imponerend', g:'k', m:'Maakt grote indruk; indrukwekkend.', s:'Het gebouw is imponerend: iedereen die binnenkomt blijft stilstaan van bewondering.', syn:['indrukwekkend','overweldigend']},
   {w:'mysterieus', m:'Geheimzinnig; je begrijpt het niet maar wilt het wel weten.', s:'Er klonk \'s nachts een mysterieus geluid op zolder en niemand wist waar het vandaan kwam.', syn:['geheimzinnig','raadselachtig']},
-  {w:'nonchalant', m:'Los en zorgeloos, alsof het je niet kan schelen.', s:'Hij leunde nonchalant tegen de muur, zijn handen in zijn zakken, alsof er niets aan de hand was.', syn:['zorgeloos','achteloos']},
-  {w:'onstuimig', m:'Wild en heftig; vol onrust, bijvoorbeeld bij weer of gevoelens.', s:'De zee was onstuimig: golven sloegen over de pier en de boot schommelde wild.', syn:['woest','stormachtig']},
-  {w:'rusteloos', m:'Kan niet stilzitten; onrustig, zonder rust te vinden.', s:'Hij liep rusteloos heen en weer door de kamer, omdat hij de uitslag niet kon afwachten.', syn:['onrustig','ongedurig']},
-  {w:'sereen', m:'Heel kalm, helder en vredig.', s:'Het meer lag er sereen bij, zonder een rimpeling, in het zachte ochtendlicht.', syn:['kalm','vredig']},
+  {w:'nonchalant', g:'r', m:'Los en zorgeloos, alsof het je niet kan schelen.', s:'Hij leunde nonchalant tegen de muur, zijn handen in zijn zakken, alsof er niets aan de hand was.', syn:['zorgeloos','achteloos']},
+  {w:'onstuimig', g:'o', m:'Wild en heftig; vol onrust, bijvoorbeeld bij weer of gevoelens.', s:'De zee was onstuimig: golven sloegen over de pier en de boot schommelde wild.', syn:['woest','stormachtig']},
+  {w:'rusteloos', g:'o', m:'Kan niet stilzitten; onrustig, zonder rust te vinden.', s:'Hij liep rusteloos heen en weer door de kamer, omdat hij de uitslag niet kon afwachten.', syn:['onrustig','ongedurig']},
+  {w:'sereen', g:'r', m:'Heel kalm, helder en vredig.', s:'Het meer lag er sereen bij, zonder een rimpeling, in het zachte ochtendlicht.', syn:['kalm','vredig']},
   {w:'spottend', m:'Je maakt iemand belachelijk, met een kleinerende grap of lach.', s:'Met een spottend lachje zei hij dat ze het nooit zou halen.', syn:['honend','sarcastisch']},
-  {w:'statig', m:'Rustig en deftig, met veel allure en zonder haast.', s:'De oude generaal liep statig over het plein, met rechte rug en kleine, langzame stappen.', syn:['deftig','plechtig']},
+  {w:'statig', g:'k', m:'Rustig en deftig, met veel allure en zonder haast.', s:'De oude generaal liep statig over het plein, met rechte rug en kleine, langzame stappen.', syn:['deftig','plechtig']},
   {w:'straf', m:'Streng en hard. Ook: flink of ongelooflijk.', s:'De trainer was heel straf: wie te laat kwam, moest een extra ronde rennen.', syn:['streng','fors']},
   {w:'temperamentvol', m:'Met veel pit; heftig in je gevoelens, snel enthousiast of boos.', s:'Mijn tante is zo temperamentvol dat ze binnen een minuut kan lachen, huilen én schreeuwen.', syn:['vurig','heetgebakerd']},
-  {w:'vilein', m:'Gemeen en achterbaks; kwaad bedoeld.', s:'Het was vilein van hem om haar geheim door te vertellen, terwijl hij had beloofd te zwijgen.', syn:['gemeen','snood']},
+  {w:'vilein', g:'b', m:'Gemeen en achterbaks; kwaad bedoeld.', s:'Het was vilein van hem om haar geheim door te vertellen, terwijl hij had beloofd te zwijgen.', syn:['gemeen','snood']},
   {w:'vooringenomen', m:'Je mening staat al vast, voordat je alles weet; niet eerlijk of open.', s:'De rechter was vooringenomen: hij had zijn mening al klaar voordat hij het hele verhaal had gehoord.', syn:['bevooroordeeld','partijdig']},
-  {w:'vredelievend', m:'Wil geen ruzie; zoekt het liefst harmonie met iedereen.', s:'Hij is zo vredelievend dat hij liever toegeeft dan dat hij ruzie krijgt.', syn:['vreedzaam']},
+  {w:'vredelievend', g:'r', m:'Wil geen ruzie; zoekt het liefst harmonie met iedereen.', s:'Hij is zo vredelievend dat hij liever toegeeft dan dat hij ruzie krijgt.', syn:['vreedzaam']},
   {w:'vrijpostig', m:'Brutaal en te familiair met mensen die je nauwelijks kent.', s:'Het was vrijpostig van de nieuwe buurman om meteen in onze koelkast te kijken.', syn:['brutaal','aanmatigend']},
   {w:'vrijgevochten', m:'Onafhankelijk; doet wat je zelf wilt, los van regels en wat anderen vinden.', s:'Mijn vrijgevochten oma reisde op haar zeventigste alleen door Zuid-Amerika en trok zich niets aan van wat de buren dachten.', syn:['onafhankelijk','ongebonden']},
-  {w:'waakzaam', m:'Oplettend en alert; op je hoede voor gevaar.', s:'De hond bleef de hele nacht waakzaam bij de deur liggen, voor het geval er iemand zou binnenkomen.', syn:['alert','oplettend']},
-  {w:'waardig', m:'Met eigenwaarde en rust; deftig en respectvol. Ook: iets verdienen.', s:'Ondanks de belediging bleef ze waardig: ze hief haar hoofd op en verliet kalm de zaal.', syn:['deftig','respectabel']},
-  {w:'wantrouwig', m:'Gelooft anderen niet zomaar; denkt snel dat iemand oneerlijk is.', s:'Sinds hij is opgelicht, is hij erg wantrouwig en gelooft hij niemand meer zomaar.', syn:['argwanend']},
-  {w:'wilskrachtig', m:'Zet door, ook als het moeilijk is; geeft niet snel op.', s:'Zij is zo wilskrachtig dat ze na elke tegenslag gewoon opnieuw begint.', syn:['vastberaden','doortastend']},
+  {w:'waakzaam', g:'a', m:'Oplettend en alert; op je hoede voor gevaar.', s:'De hond bleef de hele nacht waakzaam bij de deur liggen, voor het geval er iemand zou binnenkomen.', syn:['alert','oplettend']},
+  {w:'waardig', g:'k', m:'Met eigenwaarde en rust; deftig en respectvol. Ook: iets verdienen.', s:'Ondanks de belediging bleef ze waardig: ze hief haar hoofd op en verliet kalm de zaal.', syn:['deftig','respectabel']},
+  {w:'wantrouwig', g:'a', m:'Gelooft anderen niet zomaar; denkt snel dat iemand oneerlijk is.', s:'Sinds hij is opgelicht, is hij erg wantrouwig en gelooft hij niemand meer zomaar.', syn:['argwanend']},
+  {w:'wilskrachtig', g:'k', m:'Zet door, ook als het moeilijk is; geeft niet snel op.', s:'Zij is zo wilskrachtig dat ze na elke tegenslag gewoon opnieuw begint.', syn:['vastberaden','doortastend']},
   {w:'wisselvallig', m:'Steeds veranderend en niet te voorspellen, vooral bij weer en geluk.', s:'Het weer is deze week erg wisselvallig: eerst zon, dan regen, daarna hagel.', syn:['veranderlijk','onbestendig']},
-  {w:'zorgelijk', m:'Het ziet er niet goed uit en maakt je ongerust.', s:'De dokter zei dat de toestand van de patiënt zorgelijk was en dat hij extra in de gaten werd gehouden.', syn:['verontrustend','alarmerend']},
-  {w:'zorgeloos', m:'Zonder last of piekeren; vrij en vrolijk.', s:'De kinderen speelden de hele zomer zorgeloos buiten, zonder te denken aan school of huiswerk.', syn:['onbezorgd','luchtig']},
-  {w:'zwaarmoedig', m:'Somber en neerslachtig; je ziet alles donker in.', s:'Na het slechte nieuws werd hij zwaarmoedig: hij zat dagenlang stil bij het raam en sprak nauwelijks.', syn:['somber','droefgeestig']}
+  {w:'zorgelijk', g:'a', m:'Het ziet er niet goed uit en maakt je ongerust.', s:'De dokter zei dat de toestand van de patiënt zorgelijk was en dat hij extra in de gaten werd gehouden.', syn:['verontrustend','alarmerend']},
+  {w:'zorgeloos', g:'r', m:'Zonder last of piekeren; vrij en vrolijk.', s:'De kinderen speelden de hele zomer zorgeloos buiten, zonder te denken aan school of huiswerk.', syn:['onbezorgd','luchtig']},
+  {w:'zwaarmoedig', g:'d', m:'Somber en neerslachtig; je ziet alles donker in.', s:'Na het slechte nieuws werd hij zwaarmoedig: hij zat dagenlang stil bij het raam en sprak nauwelijks.', syn:['somber','droefgeestig']}
  ]}
 ];
 window.__WEEKS = WEEKS;
@@ -185,11 +321,12 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd = n => Math.floor(Math.random()*n);
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]} return a; };
+const strip = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const norm = s => String(s||'').toLowerCase().trim().replace(/\s+/g,' ');
 function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
 
 const ALL=[], BY={};
-WEEKS.forEach(wk=>wk.words.forEach(o=>{ if(BY[o.w]) return; const x={id:o.w,w:o.w,m:o.m,s:o.s,syn:o.syn||[],week:wk.id}; ALL.push(x); BY[x.id]=x; }));
+WEEKS.forEach(wk=>wk.words.forEach(o=>{ if(BY[o.w]) return; const x={id:o.w,w:o.w,m:o.m,s:o.s,syn:o.syn||[],g:o.g||'',week:wk.id}; ALL.push(x); BY[x.id]=x; }));
 
 /* ===== Opslag (op deze telefoon) ===== */
 const KEY='woordenschat-v1';
@@ -198,8 +335,9 @@ try{ const raw=localStorage.getItem(KEY); if(raw){ const o=JSON.parse(raw); stor
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
 const newest=WEEKS[0];
 if(store.prefs.seenNewest!==newest.id){ store.prefs.seenNewest=newest.id; store.prefs.scope=newest.id; }
-if(store.prefs.scope!=='all' && !WEEKS.some(w=>w.id===store.prefs.scope)) store.prefs.scope=newest.id;
+if(store.prefs.scope!=='all' && store.prefs.scope!=='custom' && !WEEKS.some(w=>w.id===store.prefs.scope)) store.prefs.scope=newest.id;
 if(!store.prefs.len) store.prefs.len='10';
+const SEL=new Set((store.prefs.sel||[]).filter(id=>BY[id]));
 save();
 
 const DAY=864e5;
@@ -280,10 +418,10 @@ const MODES=[
 const TITLE={};MODES.forEach(g=>g.items.forEach(i=>TITLE[i.id]=i.t));TITLE.zwak='Moeilijke woorden';TITLE.toets='Toets';
 
 /* ===== Woorden kiezen ===== */
-function scopeWords(){ const s=store.prefs.scope; return s==='all'?ALL:ALL.filter(x=>x.week===s); }
+function scopeWords(){ const s=store.prefs.scope; return s==='all'?ALL:s==='custom'?ALL.filter(x=>SEL.has(x.id)):ALL.filter(x=>x.week===s); }
 function lenN(list){ return store.prefs.len==='all'?list.length:Math.min(list.length,parseInt(store.prefs.len,10)||10); }
 function pickWords(list,n){ return list.map(x=>({x,k:eff(x.id)+Math.random()*35})).sort((a,b)=>a.k-b.k).slice(0,n).map(o=>o.x); }
-function others(w,n){ return shuffle(ALL.filter(x=>x.id!==w.id)).slice(0,n); }
+function others(w,n){ let pool=ALL.filter(x=>x.id!==w.id&&!(w.g&&x.g===w.g)); if(pool.length<n) pool=ALL.filter(x=>x.id!==w.id); return shuffle(pool).slice(0,n); }
 
 /* ===== Zinnen ===== */
 function reWord(w){ return new RegExp('(^|[^A-Za-zÀ-ÿ])('+w.w+')(?![A-Za-zÀ-ÿ])','i'); }
@@ -310,7 +448,7 @@ const spk=(t,slow)=>`<button class="spk" data-act="speak" data-t="${esc(t)}" ${s
 
 /* ===== Sessie ===== */
 let S=null;                 // lopende oefening
-const V={tab:'oefenen',open:null,confirm:false};
+const V={tab:'oefenen',open:null,confirm:false,picker:false};
 
 function initCur(){
   const it=S.queue[S.i]; const c={it,phase:'q',hint:0,hints:[]};
@@ -322,7 +460,13 @@ function initCur(){
 }
 function startSession(cfg){ S=Object.assign({screen:'q',i:0,log:[]},cfg); initCur(); render(); window.scrollTo(0,0); }
 const qOf=(type,ws)=>ws.map(w=>({type,wid:w.id}));
-function matchItems(ws){ const out=[]; for(let i=0;i<ws.length;i+=5){ const ch=ws.slice(i,i+5); if(ch.length>=2) out.push({type:'match',wids:ch.map(w=>w.id)}); else if(out.length) out[out.length-1].wids.push(ch[0].id); } return out; }
+function matchItems(ws){
+  const n=Math.ceil(ws.length/5), ch=Array.from({length:n},()=>[]);
+  ws.forEach(w=>{ const t=ch.find(c=>c.length<5&&!(w.g&&c.some(x=>x.g===w.g)))||ch.find(c=>c.length<5); t.push(w); });
+  const out=ch.filter(c=>c.length>=2).map(c=>({type:'match',wids:c.map(w=>w.id)}));
+  ch.filter(c=>c.length===1).forEach(c=>{ if(out.length) out[0].wids.push(c[0].id); });
+  return out;
+}
 function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),3200); }
 
 function buildBlock(words){
@@ -344,6 +488,7 @@ const TOETS_TYPES=['mcmeaning','tgap','mcgap','tmeaning','listen','mcdef','tgap'
 function mixedQueue(ws){ return shuffle(ws).map((w,i)=>({type:TOETS_TYPES[i%TOETS_TYPES.length],wid:w.id})); }
 function startMode(id,words){
   const sc=scopeWords();
+  if(!words&&!sc.length){ toast('Kies eerst welke woorden je wilt oefenen.'); V.picker=true; render(); window.scrollTo(0,0); return; }
   if(id==='leerpad') return startLeerpad();
   if(id==='toets'){ const ws=words||pickWords(sc,lenN(sc)); return startSession({kind:'toets',mode:'toets',title:'Toets',queue:mixedQueue(ws)}); }
   if(id==='zwak'){
@@ -353,6 +498,7 @@ function startMode(id,words){
   }
   const ws=words||pickWords(sc,lenN(sc));
   const queue=id==='match'?matchItems(shuffle(ws)):qOf(id,id==='flash'?ws:shuffle(ws));
+  if(!queue.length){ toast('Kies minstens 2 woorden voor het koppelspel.'); return; }
   startSession({kind:'single',mode:id,title:TITLE[id],queue});
 }
 
@@ -373,6 +519,7 @@ function deadlineHTML(){
   const [y,m,d]=wk.deadline.split('-').map(Number), dl=new Date(y,m-1,d), t=new Date(); t.setHours(0,0,0,0);
   const days=Math.round((dl-t)/DAY), datum=d+' '+MAANDEN[m-1];
   const ws=ALL.filter(x=>x.week===wk.id), left=ws.filter(x=>level(x.id)<2).length;
+  if(days<-14) return '';
   if(days<0){
     return `<section class="dl"><b>De toets van ${datum} is geweest</b><p>Blijf herhalen, dan onthoud je de woorden. ${left?`Nog ${left} van de ${ws.length} woorden zijn niet beheerst.`:'Alle woorden zijn beheerst.'}</p><button class="btn pri" data-act="start" data-v="zwak">Herhaal moeilijke woorden</button></section>`;
   }
@@ -388,9 +535,9 @@ function homeHTML(){
   let h=`<header class="head"><div><h1>Woordenschat</h1><p class="sub">Oefen je Nederlandse woorden</p></div>${st?`<div class="streak">${icon('flame',18)}<b>${st}</b> ${st===1?'dag':'dagen'}</div>`:''}</header>`;
   h+=`<section class="card pad"><div class="lbl">Welke woorden?</div><div class="chips">`;
   WEEKS.forEach((wk,i)=>{ const n=ALL.filter(x=>x.week===wk.id).length; h+=`<button class="chip ${store.prefs.scope===wk.id?'on':''}" data-act="scope" data-v="${wk.id}">${i===0?'Alleen deze week':esc(wk.label)} · ${n}</button>`; });
-  if(WEEKS.length>1) h+=`<button class="chip ${store.prefs.scope==='all'?'on':''}" data-act="scope" data-v="all">Alles door elkaar · ${ALL.length}</button>`;
-  else h+=`<button class="chip ${store.prefs.scope==='all'?'on':''}" data-act="scope" data-v="all">Alles door elkaar · ${ALL.length}</button>`;
-  h+=`</div><div class="prog"><div class="bar"><i style="width:${Math.round(100*mast/sc.length)}%"></i></div><small>${mast} van ${sc.length} beheerst · ${bezig} bezig</small></div>`;
+  h+=`<button class="chip ${store.prefs.scope==='all'?'on':''}" data-act="scope" data-v="all">Alles door elkaar · ${ALL.length}</button>`;
+  h+=`<button class="chip ${store.prefs.scope==='custom'?'on':''}" data-act="scope" data-v="custom">Mijn selectie · ${SEL.size}</button>`;
+  h+=`</div><button class="btn" style="margin-bottom:14px" data-act="pickopen">${icon('list',20)}Kies zelf welke woorden</button><div class="prog"><div class="bar"><i style="width:${sc.length?Math.round(100*mast/sc.length):0}%"></i></div><small>${mast} van ${sc.length} beheerst · ${bezig} bezig</small></div>`;
   h+=`<div class="lbl" style="margin-top:16px">Woorden per oefenronde</div><div class="chips" style="margin-bottom:0">${['10','20','all'].map(v=>`<button class="chip ${len===v?'on':''}" data-act="len" data-v="${v}">${v==='all'?'Alle':v}</button>`).join('')}</div></section>`;
   h+=deadlineHTML();
   h+=`<section class="hero"><h2>Leerpad</h2><p>Stap voor stap, in blokjes van 6 woorden. Eerst leren, dan kiezen, dan spellen, dan zelf gebruiken.</p><div class="steps"><span>Kaarten</span><span>Kiezen</span>${hasTTS?'<span>Luisteren</span>':''}<span>Spellen</span><span>Eigen zin</span></div><button class="btn pri" data-act="start" data-v="leerpad">Start het leerpad ${icon('arrow',20)}</button></section>`;
@@ -414,6 +561,7 @@ function infoHTML(){
   return `<header class="head"><div><h1>Uitleg</h1><p class="sub">Hoe werkt het?</p></div></header><div class="info">
   <h2>Zo oefen je</h2><ul>
    <li>Kies bovenaan: alleen de woorden van deze week, of alles door elkaar.</li>
+   <li>Wil je zelf bepalen welke woorden? Tik op Kies zelf welke woorden. Je selectie blijft bewaard onder Mijn selectie.</li>
    <li>Het leerpad gaat stap voor stap. Zo leer je een woord goed, en onthoud je het ook.</li>
    <li>Bij typen telt spelling. Maak je een fout? Dan zie je welke letters je miste en typ je het woord nog één keer over.</li>
    <li>Bij Eigen zin mag je inspreken. Dan telt spelling niet.</li>
@@ -426,6 +574,19 @@ function infoHTML(){
   ${V.confirm?`<div class="btns"><button class="btn warn" data-act="doreset">Ja, wis alles</button><button class="btn" data-act="noreset">Nee</button></div>`:`<button class="btn" data-act="reset">Wis mijn voortgang</button>`}
   <p class="syn" style="margin-top:14px">Woorden t/m ${esc(WEEKS[0].label)}</p></div>`;
 }
+
+/* ===== Keuzescherm ===== */
+function pkRow(x){ return `<button class="pk ${SEL.has(x.id)?'on':''}" data-act="pick" data-id="${esc(x.id)}" data-w="${esc(x.w)}"><span class="chk"></span><span class="pk-w">${esc(x.w)}</span><span class="dot d${level(x.id)}"></span></button>`; }
+function pickerHTML(){
+  let h=`<div class="s-top"><div class="s-title" style="font-size:24px;font-family:var(--display)">Kies woorden<small id="pkcount">${SEL.size} gekozen</small></div><button class="btn pri sm" data-act="pickdone">Klaar</button></div>`;
+  h+=`<input id="psearch" class="inp" style="font-size:18px;text-align:left;font-family:var(--body);margin-bottom:10px" type="search" placeholder="Zoek een woord" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">`;
+  h+=`<div class="chips"><button class="chip" data-act="pickall">Alles</button><button class="chip" data-act="picknone">Niets</button><button class="chip" data-act="pickweak">Nog niet beheerst</button><button class="chip" data-act="pickhard">Moeilijke woorden</button></div>`;
+  WEEKS.forEach(wk=>{ const ws=ALL.filter(x=>x.week===wk.id);
+    h+=`<div class="pkh"><h2 class="wkh" style="margin:0">${esc(wk.label)}<small>${ws.length} woorden</small></h2><button class="chip" data-act="pickweek" data-v="${wk.id}">Hele lijst</button></div>`;
+    ws.forEach(x=>{ h+=pkRow(x); }); });
+  return h;
+}
+function refreshPicker(){ document.querySelectorAll('.pk').forEach(b=>b.classList.toggle('on',SEL.has(b.dataset.id))); const c=$('#pkcount'); if(c)c.textContent=SEL.size+' gekozen'; store.prefs.sel=[...SEL]; save(); }
 
 /* ===== Schermen: oefenen ===== */
 function exFB(w){ return `<div class="fb mid" style="background:var(--paper)"><div class="kicker" style="margin-bottom:4px">Zo gebruik je het</div><p class="ex" style="margin-top:0">${example(w)}</p><p class="syn" style="margin:8px 0 0">${esc(w.m)}${w.syn.length?' Ook: '+esc(w.syn.join(', '))+'.':''}</p></div>`; }
@@ -457,7 +618,7 @@ function bodyHTML(){
     }
     const wrong=!c.correct;
     let fb= wrong ? `<div class="fb no"><b>${c.close?'Bijna! Let op de spelling.':'Nog niet goed.'}</b><div class="cmp">Jij: <span class="you">${esc(c.typed||'(niets)')}</span></div><div class="cmp">Goed: <span class="right-w">${diffHTML(c.typedN,w.w)}</span></div></div>`
-      : `<div class="fb ok"><b>${c.res==='hint'?'Goed, met hulp.':'Goed!'}</b> <span class="right-w">${esc(w.w)}</span></div>`;
+      : `<div class="fb ok"><b>${c.res==='hint'?'Goed, met hulp.':'Goed!'}</b> <span class="right-w">${esc(w.w)}</span>${c.note?'<p class="syn" style="margin:6px 0 0">Let op: dit woord schrijf je met een trema.</p>':''}</div>`;
     let h=`<div class="q">${head}</div>${fb}`;
     if(wrong) h+=`<div class="lbl">Typ het goede woord over</div><input id="re" class="inp" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="${esc(w.w)}">`;
     h+=exFB(w)+nextBtn('Volgende',wrong);
@@ -522,8 +683,9 @@ function resultsHTML(){
 
 /* ===== Hoofdscherm ===== */
 function render(){
-  document.body.classList.toggle('insess',!!S);
+  document.body.classList.toggle('insess',!!(S||V.picker));
   if(S){ renderSession(); return; }
+  if(V.picker){ $('#app').innerHTML=pickerHTML(); return; }
   $('#tabs').innerHTML=[['oefenen','cards','Oefenen'],['woorden','list','Woorden'],['info','info','Uitleg']].map(t=>`<button class="${V.tab===t[0]?'on':''}" data-act="tab" data-v="${t[0]}">${icon(t[1],22)}${t[2]}</button>`).join('');
   $('#app').innerHTML=V.tab==='oefenen'?homeHTML():V.tab==='woorden'?wordsHTML():infoHTML();
 }
@@ -531,7 +693,15 @@ function render(){
 /* ===== Acties ===== */
 const ACT={
  tab(el){S=null;V.tab=el.dataset.v;V.confirm=false;render();window.scrollTo(0,0)},
- scope(el){store.prefs.scope=el.dataset.v;save();render()},
+ scope(el){ const v=el.dataset.v; store.prefs.scope=v; save(); if(v==='custom'&&!SEL.size){ V.picker=true; render(); window.scrollTo(0,0); return; } render(); },
+ pickopen(){ V.picker=true; render(); window.scrollTo(0,0); },
+ pickdone(){ V.picker=false; if(SEL.size) store.prefs.scope='custom'; save(); render(); window.scrollTo(0,0); },
+ pick(el){ const id=el.dataset.id; if(SEL.has(id)) SEL.delete(id); else SEL.add(id); refreshPicker(); },
+ pickall(){ ALL.forEach(x=>SEL.add(x.id)); refreshPicker(); },
+ picknone(){ SEL.clear(); refreshPicker(); },
+ pickweak(){ SEL.clear(); ALL.filter(x=>level(x.id)<2).forEach(x=>SEL.add(x.id)); refreshPicker(); },
+ pickhard(){ SEL.clear(); ALL.filter(x=>store.p[x.id]&&eff(x.id)<70).forEach(x=>SEL.add(x.id)); if(!SEL.size) toast('Je hebt nog geen moeilijke woorden.'); refreshPicker(); },
+ pickweek(el){ const ws=ALL.filter(x=>x.week===el.dataset.v), all=ws.every(x=>SEL.has(x.id)); ws.forEach(x=>all?SEL.delete(x.id):SEL.add(x.id)); refreshPicker(); },
  len(el){store.prefs.len=el.dataset.v;save();render()},
  start(el){startMode(el.dataset.v)},
  close(){stopMic();S=null;render();window.scrollTo(0,0)},
@@ -553,7 +723,7 @@ const ACT={
  check(){
    const c=S.cur,w=BY[c.it.wid],ans=$('#ans'); if(!ans)return; const raw=ans.value, v=norm(raw);
    if(!v){ ans.focus(); return; }
-   c.typed=raw.trim(); c.typedN=v; c.correct=v===w.w; c.close=!c.correct&&lev(v,w.w)<=1;
+   c.typed=raw.trim(); c.typedN=v; c.correct=strip(v)===strip(w.w); c.note=c.correct&&v!==w.w; c.close=!c.correct&&lev(strip(v),strip(w.w))<=1;
    c.res=c.correct?(c.hint?'hint':'ok'):'fout'; c.phase='fb'; record(w.id,c.it.type,c.res); render();
  },
  mic(){
@@ -599,7 +769,8 @@ const ACT={
 };
 document.addEventListener('click',e=>{ const el=e.target.closest('[data-act]'); if(!el||el.disabled)return; const f=ACT[el.dataset.act]; if(f) f(el,e); });
 document.addEventListener('input',e=>{
-  if(e.target.id==='re'&&S){ const w=BY[S.cur.it.wid], ok=norm(e.target.value)===w.w; const b=$('#nextbtn'); if(b) b.disabled=!ok; }
+  if(e.target.id==='psearch'){ const q=norm(e.target.value); document.querySelectorAll('.pk').forEach(b=>{ b.hidden=!!q&&!b.dataset.w.includes(q); }); }
+  if(e.target.id==='re'&&S){ const w=BY[S.cur.it.wid], ok=strip(norm(e.target.value))===strip(w.w); const b=$('#nextbtn'); if(b) b.disabled=!ok; }
   if(e.target.id==='own'&&S) S.cur.ownText=e.target.value;
 });
 document.addEventListener('keydown',e=>{
